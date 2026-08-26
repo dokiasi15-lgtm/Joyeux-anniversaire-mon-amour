@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Cledia ✨</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    font-family: Georgia, "Times New Roman", serif;
+    background: #070719;
+    color: white;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+}
+
+/* ===== FOND ÉTOILÉ ===== */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: .7;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .15;
+        transform: scale(.6);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+/* ===== ÉCRANS ===== */
+
+.screen {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+}
+
+.screen.active {
+    display: flex;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== ACCUEIL ===== */
+
+.welcome {
+    max-width: 700px;
+}
+
+.small {
+    color: #aaaad8;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(42px, 12vw, 85px);
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #fff, #ffd5ec, #d9c7ff, #fff);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: shine 5s infinite linear;
+}
+
+@keyframes shine {
+    0% { background-position: 0%; }
+    100% { background-position: 300%; }
+}
+
+.subtitle {
+    color: #d8d7ee;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+.main-btn {
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(255,255,255,.08);
+    color: white;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+    backdrop-filter: blur(10px);
+}
+
+.main-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,.15);
+}
+
+/* ===== TITRES ===== */
+
+.section {
+    max-width: 850px;
+    width: 100%;
+}
+
+.section h2 {
+    font-size: clamp(32px, 8vw, 60px);
+    margin-bottom: 20px;
+}
+
+.section-intro {
+    color: #bdbddd;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+/* ===== CARTE LETTRE ===== */
+
+.letter {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 25px;
+    padding: 30px;
+    text-align: left;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 70px rgba(0,0,0,.3);
+}
+
+.letter p {
+    color: #eee;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.signature {
+    text-align: right;
+    color: #ffd3e7;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+/* ===== ÉTOILES INTERACTIVES ===== */
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 650px;
+    margin: 35px auto;
+}
+
+.memory-star {
+    height: 130px;
+    border-radius: 25px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 45px;
+    transition: .3s;
+}
+
+.memory-star:hover {
+    transform: translateY(-7px) scale(1.03);
+    background: rgba(255,255,255,.1);
+}
+
+.memory-star.opened {
+    font-size: 15px;
+    padding: 15px;
+    color: #ffe3ef;
+    line-height: 1.5;
+}
+
+/* ===== CITATION ===== */
+
+.quote {
+    font-size: clamp(24px, 6vw, 42px);
+    line-height: 1.4;
+    color: #f6e9f1;
+    margin: 35px 0;
+}
+
+.quote span {
+    color: #ffb8d7;
+}
+
+/* ===== CADEAU ===== */
+
+.gift-area {
+    margin: 40px auto;
+    cursor: pointer;
+    width: 170px;
+}
+
+.gift {
+    font-size: 110px;
+    transition: .4s;
+    filter: drop-shadow(0 0 20px rgba(255,150,210,.3));
+}
+
+.gift:hover {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+.final-message {
+    display: none;
+    animation: reveal 1.5s ease;
+}
+
+.final-message.show {
+    display: block;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: scale(.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.final-message h3 {
+    font-size: clamp(32px, 8vw, 60px);
+    color: #ffd2e5;
+    margin-bottom: 20px;
+}
+
+.final-message p {
+    color: #ddd;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+/* ===== BOUTON RETOUR ===== */
+
+.back {
+    margin-top: 30px;
+    color: #aaaad8;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* ===== CONFETTIS ===== */
+
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 14px;
+    top: -20px;
+    z-index: 20;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:600px) {
+
+    .memory-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .memory-star {
+        height: 110px;
+        font-size: 38px;
+    }
+
+    .letter {
+        padding: 22px;
+    }
+
+    .letter p {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- ================= ACCUEIL ================= -->
+
+<section id="home" class="screen active">
+    <div class="welcome">
+
+        <div class="small">Une petite surprise t'attend...</div>
+
+        <h1>Cledia ✨</h1>
+
+        <p class="subtitle">
+            Aujourd'hui n'est pas un jour comme les autres.<br>
+            Alors j'ai préparé quelque chose spécialement pour toi.
+        </p>
+
+        <button class="main-btn" onclick="goTo('letter')">
+            Ouvrir ma surprise ✨
+        </button>
+
+    </div>
+</section>
+
+
+<!-- ================= LETTRE ================= -->
+
+<section id="letter" class="screen">
+    <div class="section">
+
+        <div class="small">Quelques mots pour toi</div>
+
+        <h2>Joyeux anniversaire, Cledia 🎂</h2>
+
+        <div class="letter">
+
+            <p>
+                Aujourd'hui, je voulais simplement prendre un moment
+                pour te rappeler à quel point cette journée est spéciale.
+            </p>
+
+            <p>
+                Ce n'est pas seulement ton anniversaire.
+                C'est aussi l'occasion de célébrer la personne que tu es,
+                avec ton caractère, tes sourires, tes petites habitudes
+                et tout ce qui fait que tu es simplement... toi.
+            </p>
+
+            <p>
+                Je te souhaite une année remplie de belles surprises,
+                de réussite, de paix, de sourires et de moments
+                que tu auras envie de garder longtemps.
+            </p>
+
+            <p>
+                Et parmi toutes les choses que je pouvais t'offrir,
+                j'ai choisi de créer cet endroit rien que pour toi.
+            </p>
+
+            <div class="signature">
+                Avec beaucoup d'affection,<br>
+                quelqu'un qui pense à toi ❤️
+            </div>
+
+        </div>
+
+        <button class="main-btn" onclick="goTo('starsScreen')">
+            Découvrir les étoiles 🌟
+        </button>
+
+    </div>
+</section>
+
+
+<!-- ================= ÉTOILES ================= -->
+
+<section id="starsScreen" class="screen">
+    <div class="section">
+
+        <div class="small">Six petites étoiles pour toi</div>
+
+        <h2>Choisis une étoile 🌌</h2>
+
+        <p class="section-intro">
+            Chaque étoile cache un petit message.
+            À toi de découvrir ce que j'ai préparé.
+        </p>
+
+        <div class="memory-grid">
+
+            <div class="memory-star"
+                 onclick="openStar(this, '✨ Tu mérites beaucoup plus de sourires que de soucis.')">
+                ★
+            </div>
+
+            <div class="memory-star"
+                 onclick="openStar(this, '🌙 Même dans les journées ordinaires, tu peux rendre les choses spéciales.')">
+                ★
+            </div>
+
+            <div class="memory-star"
+                 onclick="openStar(this, '💫 Ne doute jamais de la belle personne que tu es.')">
+                ★
+            </div>
+
+            <div class="memory-star"
+                 onclick="openStar(this, '🌷 Que cette nouvelle année de ta vie t'apporte énormément de bonheur.')">
+                ★
+            </div>
+
+            <div class="memory-star"
+                 onclick="openStar(this, '❤️ Certains cadeaux ne tiennent pas dans une boîte. Celui-ci est juste pour toi.')">
+                ★
+            </div>
+
+            <div class="memory-star"
+                 onclick="openStar(this, '🎂 Et surtout... profite de chaque seconde de ton anniversaire !')">
+                ★
+            </div>
+
+        </div>
+
+        <button class="main-btn" onclick="goTo('quote')">
+            Encore une dernière chose...
+        </button>
+
+    </div>
+</section>
+
+
+<!-- ================= CITATION ================= -->
+
+<section id="quote" class="screen">
+    <div class="section">
+
+        <div class="small">Une pensée pour toi</div>
+
+        <div class="quote">
+            « Les plus beaux souvenirs ne sont pas toujours
+            ceux que l'on planifie...<br>
+            ce sont ceux qui arrivent simplement,
+            <span>avec les bonnes personnes.</span> »
+        </div>
+
+        <p class="section-intro">
+            Et maintenant, il reste une dernière surprise.
+        </p>
+
+        <button class="main-btn" onclick="goTo('gift')">
+            J'ai trouvé le cadeau 🎁
+        </button>
+
+    </div>
+</section>
+
+
+<!-- ================= CADEAU ================= -->
+
+<section id="gift" class="screen">
+    <div class="section">
+
+        <div class="small">Dernière étape</div>
+
+        <h2>Un cadeau pour Cledia 🎁</h2>
+
+        <p class="section-intro">
+            Clique sur le cadeau...
+        </p>
+
+        <div class="gift-area" onclick="openGift()">
+            <div class="gift">🎁</div>
+        </div>
+
+        <div id="finalMessage" class="final-message">
+
+            <h3>Joyeux anniversaire Cledia ❤️</h3>
+
+            <p>
+                Que cette nouvelle année de ta vie soit encore plus belle
+                que la précédente.
+            </p>
+
+            <p>
+                Continue de sourire, de rêver et d'avancer vers tout
+                ce que tu veux accomplir.
+            </p>
+
+            <p>
+                Aujourd'hui, cette petite page est à toi.
+                Garde simplement en tête une chose :
+                <br><br>
+                <strong>tu es quelqu'un de précieux. ✨</strong>
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+
+<script>
+
+/* ================= ÉTOILES DU FOND ================= */
+
+const starsContainer = document.getElementById("stars");
+
+for(let i = 0; i < 100; i++){
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    const size = Math.random() * 3 + 1;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    starsContainer.appendChild(star);
+}
+
+
+/* ================= NAVIGATION ================= */
+
+function goTo(id){
+
+    document.querySelectorAll(".screen")
+        .forEach(screen => {
+            screen.classList.remove("active");
+        });
+
+    const target = document.getElementById(id);
+
+    target.classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    if(id === "letter"){
+        createConfetti();
+    }
+}
+
+
+/* ================= ÉTOILES INTERACTIVES ================= */
+
+function openStar(element, message){
+
+    if(element.classList.contains("opened")){
+        return;
+    }
+
+    element.classList.add("opened");
+
+    element.innerHTML = message;
+}
+
+
+/* ================= CADEAU ================= */
+
+function openGift(){
+
+    const finalMessage =
+        document.getElementById("finalMessage");
+
+    finalMessage.classList.add("show");
+
+    document.querySelector(".gift").innerHTML = "✨";
+
+    createConfetti(80);
+}
+
+
+/* ================= CONFETTIS ================= */
+
+function createConfetti(number = 45){
+
+    for(let i = 0; i < number; i++){
+
+        const confetti =
+            document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.style.left =
+            Math.random() * 100 + "vw";
+
+        confetti.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        confetti.style.transform =
+            `rotate(${Math.random() * 360}deg)`;
+
+        const symbols = ["✦","★","♥","✧","•"];
+
+        confetti.innerHTML =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+            confetti.remove();
+        }, 4500);
+    }
+}
+
+</script>
+
+</body>
+</html>
